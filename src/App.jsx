@@ -25,7 +25,22 @@ function App() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // 1. Check empty fields
+   if(formData.email.trim() && !formData.email.includes("@")){
+    alert("Invalid email.Please check your email address.")
+   }
+   if(formData.phone.trim() && !/^\d{10}$/.test(formData.phone)){
+    alert("Invalid phone number. Please enter a 10-digit phone number.");
+    return;
+   }
+    if (formData.dob) {
+    const today = new Date();
+    const selectedDate = new Date(formData.dob + "T00:00:00");
+
+    if (selectedDate > today) {
+      alert("Invalid date of birth");
+      return;
+    }
+  }
     if (!formData.username.trim()) {
       alert("Please fill out the Username field.");
       return;
