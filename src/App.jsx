@@ -22,17 +22,24 @@ function App() {
   };
 
   // Handle form submission
-  const handleSubmit = (e) => {
-    e.preventDefault();
 
-   if(formData.email.trim() && !formData.email.includes("@")){
-    alert("Invalid email.Please check your email address.")
-   }
-   if(formData.phone.trim() && !/^\d{10}$/.test(formData.phone)){
+const handleSubmit = (e) => {
+  e.preventDefault();
+
+  // 1. Email validation
+  if (formData.email.trim() && !formData.email.includes("@")) {
+    alert("Invalid email. Please check your email address.");
+    return;
+  }
+
+  // 2. Phone validation
+  if (formData.phone.trim() && !/^\d{10}$/.test(formData.phone)) {
     alert("Invalid phone number. Please enter a 10-digit phone number.");
     return;
-   }
-    if (formData.dob) {
+  }
+
+  // 3. Date of birth validation
+  if (formData.dob) {
     const today = new Date();
     const selectedDate = new Date(formData.dob + "T00:00:00");
 
@@ -41,57 +48,39 @@ function App() {
       return;
     }
   }
-    if (!formData.username.trim()) {
-      alert("Please fill out the Username field.");
-      return;
-    }
 
-    if (!formData.email.trim()) {
-      alert("Please fill out the Email field.");
-      return;
-    }
+  // 4. Required field validation
+  if (!formData.username.trim()) {
+    alert("Please fill out the Username field.");
+    return;
+  }
 
-    if (!formData.dob) {
-      alert("Please fill out the Date of Birth field.");
-      return;
-    }
+  if (!formData.email.trim()) {
+    alert("Please fill out the Email field.");
+    return;
+  }
 
-    if (!formData.phone.trim()) {
-      alert("Please fill out the Phone Number field.");
-      return;
-    }
+  if (!formData.dob) {
+    alert("Please fill out the Date of Birth field.");
+    return;
+  }
 
-    // 2. Validate email
-    if (!formData.email.includes("@")) {
-      alert("Invalid email. Please check your email address.");
-      return;
-    }
+  if (!formData.phone.trim()) {
+    alert("Please fill out the Phone Number field.");
+    return;
+  }
 
-    // 3. Validate phone number
-    if (!/^\d{10}$/.test(formData.phone)) {
-      alert("Invalid phone number. Please enter a 10-digit phone number.");
-      return;
-    }
+  // 5. Successful submission
+  setFormData({
+    username: "",
+    email: "",
+    dob: "",
+    phone: ""
+  });
 
-    // 4. Validate date of birth
-    const today = new Date();
-    const selectedDate = new Date(formData.dob + "T00:00:00");
+  setIsOpen(false);
+};
 
-    if (selectedDate > today) {
-      alert("Invalid phone number. Please enter a 10-digit phone number.");
-      return;
-    }
-
-    // 5. Successful submission
-    setFormData({
-      username: "",
-      email: "",
-      dob: "",
-      phone: ""
-    });
-
-    setIsOpen(false);
-  };
 
   // Close modal when clicking outside
   const handleOutsideClick = (e) => {
